@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Apex Care Hospital</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="CSS/style.css">
+  <style>
+    /* Alert Messages */
+    .alert-message {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 9999;
+      min-width: 300px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      animation: slideIn 0.3s ease-in;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(400px);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    .alert-message.success {
+      background-color: #d4edda;
+      border: 1px solid #c3e6cb;
+      color: #155724;
+    }
+
+    .alert-message.error {
+      background-color: #f8d7da;
+      border: 1px solid #f5c6cb;
+      color: #721c24;
+    }
+
+    /* Table Responsive Styles */
+    .table-responsive {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      max-height: 400px;
+    }
+
+    .table {
+      min-width: 700px;
+      font-size: 13px;
+      margin-bottom: 0;
+    }
+
+    .table thead {
+      position: sticky;
+      top: 0;
+    }
+
+    .table th {
+      background-color: #20c997 !important;
+      color: white;
+      font-weight: 600;
+      white-space: nowrap;
+      padding: 12px 8px;
+    }
+
+    .table td {
+      white-space: nowrap;
+      padding: 10px 8px;
+      vertical-align: middle;
+    }
+
+    .table tbody tr:hover {
+      background-color: #f0f0f0;
+    }
+
+    .btn-sm {
+      padding: 4px 8px;
+      font-size: 12px;
+    }
+
+    .status-badge {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .status-new {
+      background-color: #cfe2ff;
+      color: #084298;
+    }
+
+    .status-read {
+      background-color: #d1e7dd;
+      color: #0f5132;
+    }
+
+    .status-replied {
+      background-color: #d3d3d3;
+      color: #383d41;
+    }
+  </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+    <div class="container">
+        <img src="assets/images/logo image.png" alt="Apex Care Hospital Logo" width="100" height="90" class="me-2 rounded-circle">
+
+      <a class="navbar-brand fw-bold text-success" href="index.html">Apex Care Hospital</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="doctors.html">Doctors</a></li>
+          <li class="nav-item"><a class="nav-link" href="patients.html">Patients</a></li>
+          <li class="nav-item"><a class="nav-link" href="appointment.html">Appointment</a></li>
+          <li class="nav-item"><a class="nav-link" href="records.html">Records</a></li>
+          <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+    <section class="page-banner text-white d-flex align-items-center">
+  <div class="container text-center">
+    <h1 class="fw-bold">Contact Us</h1>
+    <p class="mb-0">Reach out to Apex Care Hospital for support, information, and emergency help.</p>
+  </div>
+</section>
+
+<section class="py-5 bg-light text-center">
+    <div class="container">
+      <h1 class="fw-bold">Contact Us</h1>
+      <p class="text-muted">Get in touch with Apex Care Hospital for support and information.</p>
+    </div>
+</section>
+
+  <section class="py-5">
+    <div class="container">
+      <div class="row g-4">
+        <!-- Contact Form Section -->
+        <div class="col-lg-6">
+          <div class="card shadow-sm border-0 p-4 h-100">
+            <h3 class="mb-4">Send a Message</h3>
+            <form id="contactForm">
+              <div class="mb-3">
+                <label class="form-label">Full Name <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="name" placeholder="Enter your name" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Email <span class="text-danger">*</span></label>
+                <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Phone Number</label>
+                <input type="tel" class="form-control" id="phone" placeholder="Enter your phone (optional)">
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Message <span class="text-danger">*</span></label>
+                <textarea class="form-control" id="message" rows="5" placeholder="Write your message" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-success w-100">
+                <i class="bi bi-send me-2"></i>Send Message
+              </button>
+              <button type="reset" class="btn btn-secondary w-100 mt-2">
+                <i class="bi bi-arrow-clockwise me-2"></i>Clear Form
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Hospital Info & Messages Section -->
+        <div class="col-lg-6">
+          <div class="card shadow-sm border-0 p-4 h-100">
+            <h3 class="mb-4">Hospital Information</h3>
+            <p><i class="bi bi-geo-alt-fill text-success me-2"></i><strong>Address:</strong> Main City Road, Karachi, Pakistan</p>
+            <p><i class="bi bi-telephone-fill text-success me-2"></i><strong>Phone:</strong> +92 300 1234567</p>
+            <p><i class="bi bi-envelope-fill text-success me-2"></i><strong>Email:</strong> info@apexcarehospital.com</p>
+            <p><i class="bi bi-clock-fill text-success me-2"></i><strong>Hours:</strong> Mon - Sat: 9:00 AM - 10:00 PM</p>
+            <hr>
+            <h4 class="mb-3">Emergency Support</h4>
+            <p class="text-muted">Our emergency team is available for urgent assistance and patient support whenever needed.</p>
+            <div class="ratio ratio-16x9">
+              <iframe src="https://www.google.com/maps?q=Karachi&output=embed" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Messages Table Section -->
+      <div class="row g-4 mt-2">
+        <div class="col-12">
+          <div class="card shadow-sm border-0 p-4">
+            <h3 class="mb-4">Your Messages</h3>
+            <div class="table-responsive">
+              <table class="table table-striped table-hover">
+                <thead class="table-success">
+                  <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Message</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="messagesTableBody">
+                  <!-- Messages will be displayed here -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-dark text-white py-4">
+    <div class="container text-center">
+      <p class="mb-0">&copy; 2026 Apex Care Hospital. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  <script src="JS/main.js"></script>
+  <script src="JS/contact.js"></script>
+</body>
+</html>
